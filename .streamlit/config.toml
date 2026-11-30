@@ -1,0 +1,26 @@
+# Copy this .streamlit folder into the root of the Streamlit app.
+# Theme values from the developer spec (dark only, no light mode).
+
+[theme]
+base = "dark"
+primaryColor = "#6633FF"
+backgroundColor = "#121212"
+secondaryBackgroundColor = "#1A1A1A"
+textColor = "#F4F4F4"
+
+# Body font. Needs Streamlit 1.45+ for custom font names.
+# On older versions, remove this line and load Open Sans with a Google Fonts @import in injected CSS.
+font = "Open Sans"
+
+# Page titles use Arimo (free Helvetica lookalike); style them with CSS on h1, see the spec.
+
+# ---- Added for Task 10 (not in the design handoff) ----
+[server]
+address = "localhost"          # local only: never listen on the network
+enableStaticServing = true     # serves ./static/ascii-fuji.png for the page background
+
+[browser]
+gatherUsageStats = false       # send no usage statistics
+
+[client]
+showSidebarNavigation = false  # navigation is in the top bar

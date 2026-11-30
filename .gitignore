@@ -1,0 +1,8 @@
+.env
+data/raw/
+data/clean/
+logs/
+.venv/
+__pycache__/
+# vendor market data (per-coin market cap and volume), kept local only
+results/**/universe*.csv

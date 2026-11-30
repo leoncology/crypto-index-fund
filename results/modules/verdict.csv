@@ -1,0 +1,10 @@
+variant,2020-21,2022,2023 to Oct 2025,full_return_better,sub_periods_won_return,sub_periods_won_sharpe,monthly_diff_vs_base,t_stat,avg_coins_held,avg_cash_weight,avg_coins_held_2022,avg_cash_weight_2022,momentum_missing,vol_missing,total_swaps,months_with_swaps
+"Momentum factor, 30d","return Y, Sharpe Y","return N, Sharpe N","return N, Sharpe N",N,1,1,-0.008675298692222689,-1.188726410972206,10.0,2.0816681711721685e-17,10.0,9.25185853854297e-18,0.0,,,
+"Momentum factor, 90d","return Y, Sharpe Y","return N, Sharpe N","return N, Sharpe N",N,1,1,-0.004405044199766749,-0.4959082051798983,10.0,3.2959746043559335e-17,10.0,2.7755575615628914e-17,0.0,,,
+"Momentum factor, 180d","return Y, Sharpe Y","return N, Sharpe N","return N, Sharpe N",N,1,1,-0.005670433433197276,-0.6999816534781306,10.0,4.5102810375396984e-17,10.0,5.551115123125783e-17,0.0,,,
+"Momentum filter, 30d","return Y, Sharpe Y","return Y, Sharpe Y","return N, Sharpe N",N,2,2,-0.01316273113026889,-0.6618731995130143,6.765625,0.22812500000000002,4.833333333333333,0.45,0.0,,,
+"Momentum filter, 90d","return N, Sharpe N","return Y, Sharpe N","return N, Sharpe N",N,1,0,-0.02254267661302373,-1.830282368488982,7.0625,0.184375,3.5,0.46666666666666673,0.0,,,
+"Momentum filter, 180d","return Y, Sharpe Y","return Y, Sharpe N","return N, Sharpe N",Y,2,1,0.0054284618852595955,0.4017357375797566,7.75,0.12812500000000002,3.75,0.48333333333333334,0.0,,,
+"Inverse-vol weights, 60d","return Y, Sharpe Y","return Y, Sharpe Y","return Y, Sharpe Y",Y,3,3,0.0031629946947852225,0.5645580273100474,10.0,3.642919299551295e-17,10.0,5.551115123125783e-17,,0.0,,
+"Correlation filter, 0.85","return Y, Sharpe Y","return N, Sharpe N","return N, Sharpe N",N,1,1,-0.005865284611408061,-1.1425346044681517,10.0,2.7755575615628914e-17,10.0,3.700743415417188e-17,,,127.0,38.0
+"Correlation filter, 0.90","return Y, Sharpe Y","return N, Sharpe N","return N, Sharpe N",N,1,1,-0.004237441393458918,-1.407963241925167,10.0,3.9898639947466563e-17,10.0,5.551115123125783e-17,,,48.0,24.0

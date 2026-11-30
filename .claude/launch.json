@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "C:\\Crypto_Trader\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "app.py", "--server.headless", "true", "--server.address", "localhost", "--server.port", "8501"],
+      "port": 8501
+    },
+    {
+      "name": "dashboard-alpaca",
+      "runtimeExecutable": "C:\\Crypto_Trader\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["-m", "streamlit", "run", "app_alpaca.py", "--server.headless", "true", "--server.address", "localhost", "--server.port", "8502"],
+      "port": 8502
+    }
+  ]
+}
