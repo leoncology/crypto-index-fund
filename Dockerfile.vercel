@@ -1,0 +1,21 @@
+# Read-only build of the dashboard for Vercel's container runtime
+FROM python:3.12-slim
+WORKDIR /app
+
+# Install only what the dashboard imports, at the versions used locally
+COPY requirements-dashboard.txt .
+RUN pip install --no-cache-dir -r requirements-dashboard.txt
+
+# Copy only what the dashboard reads: no trading code, no data pullers, no .env
+COPY app.py config.py ./
+COPY .streamlit .streamlit
+COPY static static
+COPY dashboard dashboard
+COPY backtest/__init__.py backtest/metrics.py backtest/
+COPY results results
+
+# Hides the "Refresh data" button: a hosted copy must not start data pulls
+ENV DASHBOARD_READONLY=1
+
+# Vercel sends traffic to $PORT (80 by default); 0.0.0.0 overrides the localhost-only setting in config.toml
+CMD ["sh", "-c", "exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-80} --server.headless=true"]

@@ -1,5 +1,6 @@
 """Parts shared by every page: cached data, the fixed bottom status bar and the refresh dialog."""
 
+import os
 from datetime import datetime, timezone
 from html import escape
 
@@ -142,6 +143,8 @@ def _status_body():
     used, last = api_status(_month_key())
     with st.container(key="statusbar", horizontal=True, vertical_alignment="center"):
         st.html(_status_html(mode, used, last))
+        if os.getenv("DASHBOARD_READONLY"):   # hosted copy (Vercel): show the status, offer no data pull
+            return
         running = refresh.is_running()
         label = "Pulling data…" if running else "Refresh data"
         if st.button(label, key="refresh_btn", type="primary", disabled=running):
