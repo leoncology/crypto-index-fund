@@ -4,4 +4,6 @@ export const SCHOOL = 'Emory University · Finance and Artificial Intelligence'
 export const EMAIL = 'leonle.decatur@gmail.com'
 // The full address of the LinkedIn profile. While it is empty, the page shows no LinkedIn item.
 export const LINKEDIN_URL: string = ''
+// The public repository holding this dashboard's code.
+export const GITHUB_URL = 'https://github.com/leoncology/crypto-index-fund'
 export const COPYRIGHT = '© 2026 Leon (Long) Le · MIT License'
