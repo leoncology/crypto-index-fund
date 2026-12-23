@@ -55,15 +55,15 @@ main > * { min-width: 0; } /* lets wide tables scroll in their own box instead o
 .empty { border-top: 1px solid rgba(228,233,240,.14); padding: 32px 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 18px; }
 .empty .sub { font-size: 13px; color: rgba(228,233,240,.6); overflow-wrap: anywhere; }
 
-/* ---- grey figures panel ---- */
-.panel { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); padding: 14px 6px; background: #c9ced6; color: #0b0e14; border-radius: 32px; box-shadow: inset 2px 2px 2px rgba(255,255,255,.75), inset -3px -3px 6px rgba(0,0,0,.35); }
+/* ---- charcoal figures panel: a lighter shade than the page ---- */
+.panel { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); padding: 14px 6px; background: #22242a; color: #e4e9f0; border-radius: 32px; box-shadow: inset 1px 1px 2px rgba(255,255,255,.18), inset -3px -3px 6px rgba(0,0,0,.55); }
 .col { display: flex; flex-direction: column; padding: 6px 28px; min-width: 0; }
-.col + .col { border-left: 1px solid rgba(11,14,20,.14); }
+.col + .col { border-left: 1px solid rgba(228,233,240,.12); }
 .col .mono { font-size: 12px; letter-spacing: .1em; padding-bottom: 4px; }
 .kv { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; font-size: 15px; }
-.kv .k { color: rgba(11,14,20,.72); }
+.kv .k { color: rgba(228,233,240,.65); }
 .kv .v { font-weight: 600; text-align: right; }
-.kv .note { display: block; font-size: 12px; font-weight: 400; color: rgba(11,14,20,.72); }
+.kv .note { display: block; font-size: 12px; font-weight: 400; color: rgba(228,233,240,.65); }
 
 /* ---- chart ---- */
 .chart { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
@@ -71,7 +71,7 @@ main > * { min-width: 0; } /* lets wide tables scroll in their own box instead o
 .split { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 24px; align-items: start; margin-top: -44px; }
 .split .panel { grid-template-columns: 1fr; }
 .split .col { padding: 6px 20px; }
-.split .col + .col { border-left: 0; border-top: 1px solid rgba(11,14,20,.14); }
+.split .col + .col { border-left: 0; border-top: 1px solid rgba(228,233,240,.12); }
 .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .ranges { display: flex; justify-content: space-between; flex: 1 1 320px; max-width: 720px; min-width: 0; }
 .rng { border: 0; background: transparent; color: #e4e9f0; font-size: 13px; font-weight: 600; min-width: 48px; height: 48px; border-radius: 999px; cursor: pointer; }
@@ -126,13 +126,10 @@ main > * { min-width: 0; } /* lets wide tables scroll in their own box instead o
 .owner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 13px; }
 .owner > div { display: flex; flex-direction: column; gap: 4px; }
 
-/* gains, losses and warnings: bright on the dark page, darker on the grey panel */
+/* gains, losses and warnings */
 .gain, .foot .gain { color: #3dd68c; }
 .loss, .foot .loss { color: #ff6b6b; }
 .amb, .foot .amb { color: #ffb020; }
-.panel .gain { color: #0a5c33; }
-.panel .loss { color: #9b1c1c; }
-.panel .amb { color: #6b4400; }
 
 /* ---- rise-in: a block is hidden until it scrolls into view, then rises once ---- */
 .rv { opacity: 0; }
@@ -144,7 +141,7 @@ main > * { min-width: 0; } /* lets wide tables scroll in their own box instead o
   .split { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 760px) {
-  .col + .col { border-left: 0; border-top: 1px solid rgba(11,14,20,.14); }
+  .col + .col { border-left: 0; border-top: 1px solid rgba(228,233,240,.12); }
   .nl.tab { display: none; }
   .nl.small { display: inline-flex; }
   .foot .push { margin-left: 0; }
