@@ -23,5 +23,3 @@ ALPACA_MIN_ORDER_USD = 10.0
 # Sensitivity: the same run if the real minimum turns out to be about $1
 ALPACA_MIN_ORDER_USD_LOW = 1.0
 
-# Port for the Alpaca dashboard, so it can run next to the original on 8501
-ALPACA_DASHBOARD_PORT = 8502

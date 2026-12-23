@@ -15,7 +15,6 @@ import config  # noqa: E402
 from backtest import run_backtest as bt  # noqa: E402
 from research import signals as sig  # noqa: E402
 from scoring.score import score_universe  # noqa: E402
-from weights.weights import select_holdings  # noqa: E402
 
 
 def close(a, b, tol=1e-9):

@@ -30,25 +30,26 @@ export function Overview({ data }: { data: DashboardData }) {
 
   return (
     <>
-      <ChartHeadline data={data} />
-      <StatPanel columns={[
-        { rows: [
-          { label: 'Start value', value: money(start) },
-          { label: 'Total return', value: pct(total, 2, true), tone: toneOf(total) },
-          metrics ? { label: 'CAGR', value: pct(metrics.portfolio.cagr, 1, true), tone: toneOf(metrics.portfolio.cagr) }
-            : { label: 'CAGR', value: '—', ...none('Too few months') },
-        ] },
-        { rows: [
-          versus('Return vs BTC', metrics?.btc.totalReturn),
-          versus('Return vs S&P 500', metrics?.sp500.totalReturn),
-          { label: 'Max drawdown', value: pct(drawdown), tone: toneOf(drawdown) },
-        ] },
-        { rows: [
-          { label: 'Fees paid', value: money(data.feesPaid), note: paper ? 'Estimated, to date' : undefined },
-          { label: 'Cash', value: held ? `${money(held.cashUsd)} (${pct(held.cashWeight)})` : '—' },
-          { label: 'Coins held', value: String(held?.coins.length ?? 0) },
-        ] },
-      ]} />
+      <ChartHeadline data={data}>
+        <StatPanel columns={[
+          { rows: [
+            { label: 'Start value', value: money(start) },
+            { label: 'Total return', value: pct(total, 2, true), tone: toneOf(total) },
+            metrics ? { label: 'CAGR', value: pct(metrics.portfolio.cagr, 1, true), tone: toneOf(metrics.portfolio.cagr) }
+              : { label: 'CAGR', value: '—', ...none('Too few months') },
+          ] },
+          { rows: [
+            versus('Return vs BTC', metrics?.btc.totalReturn),
+            versus('Return vs S&P 500', metrics?.sp500.totalReturn),
+            { label: 'Max drawdown', value: pct(drawdown), tone: toneOf(drawdown) },
+          ] },
+          { rows: [
+            { label: 'Fees paid', value: money(data.feesPaid), note: paper ? 'Estimated, to date' : undefined },
+            { label: 'Cash', value: held ? `${money(held.cashUsd)} (${pct(held.cashWeight)})` : '—' },
+            { label: 'Coins held', value: String(held?.coins.length ?? 0) },
+          ] },
+        ]} />
+      </ChartHeadline>
       <Section n={1} label={last ? `Last rebalance · ${last.date}` : 'Last rebalance'}>
         {last ? <TradesTable label="Last rebalance" trades={last.orders} mode={mode} />
           : <Empty title="No trades yet" sub={noTradesText(data, now)} />}
