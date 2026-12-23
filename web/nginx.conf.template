@@ -1,0 +1,30 @@
+# nginx settings for the built dashboard. The nginx image replaces ${PORT} when the container starts.
+server {
+    # the port Vercel sends traffic to
+    listen ${PORT};
+
+    # where the Dockerfile puts the built site
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # the figures: the browser must ask whether they changed before reusing its copy
+    location = /data.json {
+        add_header Cache-Control "no-cache";
+    }
+
+    # the same for the page itself, so a new deploy is not hidden behind an old cached page
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+    }
+
+    # built scripts, styles and fonts: a missing one must be "not found", not the page below, which the
+    # browser would try to run as a script (happens when an old open tab asks for a replaced file)
+    location /assets/ {
+        try_files $uri =404;
+    }
+
+    # any address that is not a file (such as /trade-log) gets the page, which then shows that tab
+    location / {
+        try_files $uri /index.html;
+    }
+}

@@ -12,6 +12,12 @@
       "runtimeExecutable": "C:\\Crypto_Trader\\.venv\\Scripts\\python.exe",
       "runtimeArgs": ["-m", "streamlit", "run", "app_alpaca.py", "--server.headless", "true", "--server.address", "localhost", "--server.port", "8502"],
       "port": 8502
+    },
+    {
+      "name": "dashboard-web",
+      "runtimeExecutable": "npm.cmd",
+      "runtimeArgs": ["run", "dev", "--prefix", "web"],
+      "port": 5173
     }
   ]
 }

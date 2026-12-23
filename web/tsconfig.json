@@ -1,0 +1,18 @@
+{
+  // Type-check only: Vite does the building, and Node runs the .ts tests by stripping the types.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true, // imports name the real file, e.g. "./format.ts"
+    "verbatimModuleSyntax": true,       // type-only imports must say "import type"
+    "erasableSyntaxOnly": true,         // forbids syntax Node cannot strip (enums, namespaces)
+    "isolatedModules": true,
+    "skipLibCheck": true                // do not type-check the installed packages' own files
+  },
+  "include": ["src"]
+}

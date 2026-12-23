@@ -6,3 +6,7 @@ logs/
 __pycache__/
 # vendor market data (per-coin market cap and volume), kept local only
 results/**/universe*.csv
+web/node_modules/
+web/dist/
+# built by dashboard/export.py
+web/public/data.json

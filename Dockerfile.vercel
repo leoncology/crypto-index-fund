@@ -1,21 +1,52 @@
-# Read-only build of the dashboard for Vercel's container runtime
-FROM python:3.12-slim
+# Read-only build of the React dashboard for Vercel's container runtime, in three stages.
+# Only the last stage becomes the running image, so no Python, source code or .env ends up in it.
+
+# Stage 1: Python computes every figure and writes them to one file, data.json
+FROM python:3.12-slim AS export
 WORKDIR /app
 
-# Install only what the dashboard imports, at the versions used locally
-COPY requirements-dashboard.txt .
-RUN pip install --no-cache-dir -r requirements-dashboard.txt
+# Only what the export imports, at the versions used locally
+RUN pip install --no-cache-dir numpy==2.5.4 pandas==3.1.1
 
-# Copy only what the dashboard reads: no trading code, no data pullers, no .env
-COPY app.py config.py ./
-COPY .streamlit .streamlit
-COPY static static
+# Copy only what the export reads: no trading code, no data pullers, no .env, no logs.
+# With no logs/ folder the hosted site shows no "last refresh" time and a request count of 0.
+COPY config.py ./
 COPY dashboard dashboard
 COPY backtest/__init__.py backtest/metrics.py backtest/
 COPY results results
 
-# Hides the "Refresh data" button: a hosted copy must not start data pulls
-ENV DASHBOARD_READONLY=1
+# Writes /app/web/public/data.json for the mode set in config.py
+RUN python -m dashboard.export
 
-# Vercel sends traffic to $PORT (80 by default); 0.0.0.0 overrides the localhost-only setting in config.toml
-CMD ["sh", "-c", "exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-80} --server.headless=true"]
+# Stage 2: Node builds the static site
+FROM node:24-slim AS site
+WORKDIR /web
+
+# Packages first, from the lock file, so this layer is reused while they do not change
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+
+# Name each source item: "COPY web ." would also bring in this computer's node_modules,
+# old dist/ and local data.json. A new file or folder needed by the build must be added here.
+COPY web/index.html web/tsconfig.json web/vite.config.ts ./
+COPY web/src src
+
+# The only file in public/ is the one stage 1 just made
+COPY --from=export /app/web/public/data.json public/data.json
+
+# Type-checks src/ (tests included), then writes the site to /web/dist
+RUN npm run build
+
+# Stage 3: nginx serves the built files and nothing else
+FROM nginx:alpine
+COPY --from=site /web/dist /usr/share/nginx/html
+
+# At start-up the nginx image fills in this template and replaces its default site with it
+COPY web/nginx.conf.template /etc/nginx/templates/default.conf.template
+
+# Vercel sends traffic to $PORT (80 by default)
+ENV PORT=80
+
+# Fill in ${PORT} only, so nginx's own variables such as $uri are never touched
+# (the backslash keeps Docker from reading the final $ as the start of a variable)
+ENV NGINX_ENVSUBST_FILTER="^PORT\$"
