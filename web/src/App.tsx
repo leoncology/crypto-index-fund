@@ -43,7 +43,7 @@ export function App() {
 
   const tab = TABS.find((t) => t.page === page)!
   useEffect(() => {
-    document.title = `${tab.title} · Crypto index fund`
+    document.title = `${tab.title} · Crypto Trading Strategy`
   }, [tab])
 
   const go = (next: Page) => {

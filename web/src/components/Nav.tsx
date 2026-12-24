@@ -37,7 +37,7 @@ export function Nav({ page, go }: { page: Page; go: (page: Page) => void }) {
     <>
       <div className="navbar">
         <nav className="pill" aria-label="Main">
-          <button type="button" className="nl name" aria-haspopup="dialog" onClick={open}>Crypto Index Fund</button>
+          <button type="button" className="nl name" aria-haspopup="dialog" onClick={open}>Crypto Trading Strategy</button>
           {links('nl tab')}
           <button type="button" className="nl small" aria-haspopup="dialog" onClick={open}>Menu</button>
         </nav>

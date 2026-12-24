@@ -35,10 +35,10 @@ export function previewPeriod(date: string | null, now: Date): string {
 
 /** The note under the planned trades table. */
 export function cashNote(cashWeight: number, startValue: number | null): string {
-  // Below 99.9% cash the paper fund already holds coins
+  // Below 99.9% cash the paper portfolio already holds coins
   if (cashWeight < 0.999)
     return 'Current weight is the paper portfolio before the rebalance. Estimated fee = taker fee on the trade.'
-  return `From paper\\run_rebalance.py. Current weight is 0% because the paper fund starts from ${money(startValue)} cash. Estimated fee = taker fee on the planned trade.`
+  return `From paper\\run_rebalance.py. Current weight is 0% because the paper portfolio starts from ${money(startValue)} cash. Estimated fee = taker fee on the planned trade.`
 }
 
 /** What to do when a section is empty. */
